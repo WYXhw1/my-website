@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySQL多表查询实操模拟器</title>
+    <!-- 强制指定sql.js版本，解决initSqlJs未定义问题 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- 提前声明initSqlJs，避免加载延迟 -->
+    <script>
+        window.initSqlJs = window.initSqlJs || function() {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.min.js';
+                script.onload = () => resolve(window.SQL);
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        };
+    </script>
+</head>
+<body class="container mt-4">
+    <h2 class="text-center text-primary">MySQL多表查询实操模拟器</h2>
+
+    <!-- 场景选择 -->
+    <div class="mb-3">
+        <label class="form-label fw-bold">选择练习场景：</label>
+        <select id="sceneSelect" class="form-select w-50">
+            <option value="basic1">基础级1：内连接查询学生姓名及数学成绩</option>
+            <option value="basic2">基础级2：左连接查询学生及英语成绩（含无成绩）</option>
+            <option value="adv1">进阶级1：右连接查询所有课程及选课学生</option>
+            <option value="chal1">挑战级1：三表连接查询Python课程高分学生</option>
+        </select>
+        <button id="loadSceneBtn" class="btn btn-secondary mt-2">加载场景需求</button>
+        <div id="sceneDesc" class="mt-2 p-2 border rounded bg-light"></div>
+    </div>
+
+    <!-- SQL输入 -->
+    <div class="mb-3">
+        <label class="form-label fw-bold">输入SQL语句：</label>
+        <textarea id="sqlInput" class="form-control" rows="5" placeholder="例如：SELECT s.name, sc.score FROM student s INNER JOIN score sc ON s.id=sc.sid WHERE sc.subject='数学';"></textarea>
+        <div id="sqlError" class="mt-1 fw-bold text-danger"></div>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div class="mb-3">
+        <button id="runBtn" class="btn btn-success">执行查询</button>
+        <button id="exportBtn" class="btn btn-warning ms-2">导出结果</button>
+        <button id="resetBtn" class="btn btn-danger ms-2">重置数据</button>
+    </div>
+
+    <!-- 结果展示 -->
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <h5 class="text-center">你的查询结果</h5>
+            <div id="userResult" class="border rounded p-2 overflow-auto" style="max-height: 400px;"></div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h5 class="text-center">正确结果（参考）</h5>
+            <div id="correctResult" class="border rounded p-2 overflow-auto" style="max-height: 400px;"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
